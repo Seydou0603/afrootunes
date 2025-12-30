@@ -1,0 +1,141 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contactez AFRO TUNES pour toute question ou proposition. Notre équipe est disponible pour vous accompagner dans votre projet musical.">
+    <meta name="keywords" content="contact AFRO TUNES, label musique contact, distribution musicale contact">
+    <meta name="author" content="AFRO TUNES">
+    <meta property="og:title" content="Contact - AFRO TUNES">
+    <meta property="og:description" content="Contactez AFRO TUNES pour toute question ou proposition musicale.">
+    <meta property="og:type" content="website">
+    <title>Contact - AFRO TUNES</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'assets/css/styles.css' %}">
+</head>
+<body>
+    {% include "./navbar.html" %}
+    <!-- Hero Contact -->
+    <section class="contact-hero">
+        <div class="container">
+            <h1>Nous Contacter</h1>
+            <p>Vous avez une question ou une proposition ? Écrivez-nous !</p>
+        </div>
+    </section>
+
+    <!-- Contact Content -->
+    <section class="contact-section">
+        <div class="container">
+            {% if messages %}
+                <div class="messages-container">
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }}" role="alert">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            <div class="contact-wrapper">
+                <!-- Formulaire -->
+                <div class="contact-form-container">
+                    <h2>Envoyez-nous un Message</h2>
+                    <form class="contact-form" method="post" action="{% url 'contact' %}">
+                        {% csrf_token %}
+
+                        <div class="form-group">
+                            <label for="name" class="sr-only">Nom</label>
+                            <input type="text" id="name" name="name" placeholder="Votre Nom" required aria-required="true">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" class="sr-only">Email</label>
+                            <input type="email" id="email" name="email" placeholder="Votre Email" required aria-required="true">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject" class="sr-only">Sujet</label>
+                            <input type="text" id="subject" name="subject" placeholder="Sujet">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message" class="sr-only">Message</label>
+                            <textarea id="message" name="message" placeholder="Votre Message" rows="5" required aria-required="true"></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-btn" aria-label="Envoyer le formulaire de contact">Envoyer</button>
+                    </form>
+                </div>
+
+                <!-- Informations de Contact -->
+                <div class="contact-info">
+                    <h2>Coordonnées</h2>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>Adresse</h3>
+                            <p>{% if site_settings %}{{ site_settings.address }}{% else %}Bamako, Mali{% endif %}</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>Email</h3>
+                            <p><a href="mailto:{% if site_settings %}{{ site_settings.email }}{% else %}Seydoucheickml@gmail.com{% endif %}">{% if site_settings %}{{ site_settings.email }}{% else %}Seydoucheickml@gmail.com{% endif %}</a></p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>Téléphone</h3>
+                            <p><a href="tel:{% if site_settings %}{{ site_settings.phone|cut:' ' }}{% else %}+22379601646{% endif %}">{% if site_settings %}{{ site_settings.phone }}{% else %}+223 79601646{% endif %}</a></p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>Horaires</h3>
+                            <p>{% if site_settings %}{{ site_settings.working_hours|linebreaks }}{% else %}Lun - Ven : 9h00 - 18h00<br>Sam - Dim : Fermé{% endif %}</p>
+                        </div>
+                    </div>
+
+                    <!-- Réseaux Sociaux -->
+                    <div class="social-section">
+                        <h3>Nous Suivre</h3>
+                        <div class="social-icons">
+                            {% if social_links %}
+                                {% for social in social_links %}
+                                    {% if social.url and social.url|length > 5 and social.url != '#' and 'http' in social.url %}
+                                        <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer" aria-label="Suivez-nous sur {{ social.get_platform_display }}" title="{{ social.get_platform_display }}">
+                                            <i class="fab {{ social.fa_icon }}" aria-hidden="true"></i>
+                                        </a>
+                                    {% endif %}
+                                {% empty %}
+                                    <p style="color: var(--text-gray); font-size: 0.9rem;">Aucun lien social actif</p>
+                                {% endfor %}
+                            {% else %}
+                                <p style="color: var(--text-gray); font-size: 0.9rem;">Configurez vos liens sociaux dans l'admin</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% include "./footer.html" %}
+    <script src="{% static 'assets/js/scripts.js' %}"></script>
+</body>
+</html>

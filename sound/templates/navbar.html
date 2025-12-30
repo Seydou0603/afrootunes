@@ -1,0 +1,22 @@
+{% load static %}
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="container">
+        <div class="nav-wrapper">
+            <div class="logo">
+                <h1><a href="{% url "home" %}">AFRO TUNES</a></h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{% url "home" %}" class="nav-link">Accueil</a></li>
+                <li><a href="{% url "distribution" %}" class="nav-link">Distribution</a></li>
+                <li><a href="{% url "contact" %}" class="nav-link">Contact</a></li>
+                <li><a href="{% url "about" %}" class="nav-link">À Propos</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+</nav>

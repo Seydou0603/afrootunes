@@ -1,0 +1,97 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AFRO TUNES- Label de distribution musicale indépendant. Découvrez la musique de demain avec nos artistes talentueux. Distribution mondiale sur toutes les plateformes de streaming.">
+    <meta name="keywords" content="AFRO TUNES, label musique, distribution musicale, streaming, Spotify, Apple Music, label indépendant, musique Mali">
+    <meta name="author" content="AFRO TUNES">
+    <meta property="og:title" content="AFRO TUNES - Label de Musique">
+    <meta property="og:description" content="Découvrez la musique de demain avec AFRO TUNES, label de distribution musicale indépendant.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>AFRO TUNES - Label de Musique</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'assets/css/styles.css' %}">
+</head>
+<body>
+    {% include "./navbar.html" %}
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero">
+        <div class="music-bars">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">{% if site_settings %}{{ site_settings.site_name }}{% else %}AFRO TUNES{% endif %}</h1>
+            <p class="hero-subtitle">{% if site_settings %}{{ site_settings.site_tagline }}{% else %}Découvrez la musique de demain{% endif %}</p>
+            <a href="{% url "distribution" %}" class="cta-button">Explorez</a>
+        </div>
+    </section>
+
+    <!-- À propos -->
+    <section class="about">
+        <div class="container">
+            <h2 class="section-title">À Propos de AFRO TUNES</h2>
+            <div class="about-wrapper">
+                <div class="about-text-section">
+                    <h3>Qui Sommes-Nous ?</h3>
+                    <p>
+                        AFRO TUNES est un label de distribution de musique indépendant fondé en fin 2025, dédié à la promotion d'artistes talentueux et innovants.
+                        Nous mettons en avant des sonorités modernes et authentiques dans un univers musical en constant évolution.
+                    </p>
+                    <p>
+                        Notre mission est simple : donner une voix aux talents émergents et créer une communauté musicale authentique
+                        où la qualité et l'innovation sont au cœur de tout ce que nous faisons.
+                    </p>
+                </div>
+                <div class="about-features">
+                    <div class="feature-item">
+                        <i class="fas fa-globe"></i>
+                        <h4>Distribution Mondiale</h4>
+                        <p>Accès à +150 pays et toutes les grandes plateformes de streaming</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>Croissance Garantie</h4>
+                        <p>Stratégies marketing et promotion ciblée pour maximiser votre succès</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-hands-helping"></i>
+                        <h4>Support Complet</h4>
+                        <p>Équipe dédiée disponible 24/7 pour vous accompagner à chaque étape</p>
+                    </div>
+                </div>
+            </div>
+            <div class="about-cta">
+                <a href="{% url 'about' %}" class="cta-button">Découvrez Notre Histoire Complète</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Restez Connecté</h2>
+            <p>Inscrivez-vous pour recevoir les actualités de {% if site_settings %}{{ site_settings.site_name }}{% else %}AFRO TUNE{% endif %}</p>
+            <form class="newsletter-form" method="post" action="{% url 'newsletter_subscribe' %}" aria-label="Formulaire d'inscription à la newsletter">
+                {% csrf_token %}
+                <label for="newsletter-email" class="sr-only">Email</label>
+                <input type="email" id="newsletter-email" name="email" placeholder="Votre email" required aria-required="true" aria-label="Adresse email pour la newsletter">
+                <button type="submit" class="newsletter-btn" aria-label="S'inscrire à la newsletter">S'inscrire</button>
+            </form>
+        </div>
+    </section>
+
+    {% include "./footer.html" %}
+    <script src="{% static 'assets/js/scripts.js' %}"></script>
+</body>
+</html>

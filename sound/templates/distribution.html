@@ -1,0 +1,181 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez nos plateformes de distribution musicale. AFRO TUNES distribue votre musique sur Spotify, Apple Music, YouTube Music et plus de 150 pays.">
+    <meta name="keywords" content="distribution musicale, Spotify, Apple Music, YouTube Music, Deezer, SoundCloud, distribution mondiale, AFRO TUNES">
+    <meta name="author" content="AFRO TUNES">
+    <meta property="og:title" content="Distribution - AFRO TUNES">
+    <meta property="og:description" content="Distribution mondiale de musique sur toutes les grandes plateformes de streaming.">
+    <meta property="og:type" content="website">
+    <title>Distribution - AFRO TUNES</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'assets/css/styles.css' %}">
+</head>
+<body>
+    {% include "./navbar.html" %}
+
+    <!-- Hero Distribution -->
+    <section class="distribution-hero">
+        <div class="container">
+            <h1>Nos Plateformes de Distribution</h1>
+            <p>Retrouvez la musique AFRO TUNES sur toutes les meilleures plateformes</p>
+        </div>
+    </section>
+
+    <!-- Plateformes Principales -->
+    <section class="main-platforms">
+        <div class="container">
+            <h2 class="section-title">Où Nous Écouter</h2>
+            <div class="platforms-grid">
+                <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="platform-card" aria-label="Écouter sur Spotify">
+                    <div class="platform-icon">
+                        <i class="fab fa-spotify" aria-hidden="true"></i>
+                    </div>
+                    <h3>Spotify</h3>
+                    <p>3.5M d'auditeurs mensuels</p>
+                </a>
+                <a href="https://music.apple.com" target="_blank" rel="noopener noreferrer" class="platform-card" aria-label="Écouter sur Apple Music">
+                    <div class="platform-icon">
+                        <i class="fab fa-apple" aria-hidden="true"></i>
+                    </div>
+                    <h3>Apple Music</h3>
+                    <p>2.1M d'auditeurs mensuels</p>
+                </a>
+                <a href="https://music.youtube.com" target="_blank" rel="noopener noreferrer" class="platform-card" aria-label="Écouter sur YouTube Music">
+                    <div class="platform-icon">
+                        <i class="fab fa-youtube" aria-hidden="true"></i>
+                    </div>
+                    <h3>YouTube Music</h3>
+                    <p>1.8M d'auditeurs mensuels</p>
+                </a>
+                <a href="https://music.amazon.com" target="_blank" rel="noopener noreferrer" class="platform-card" aria-label="Écouter sur Amazon Music">
+                    <div class="platform-icon">
+                        <i class="fab fa-amazon" aria-hidden="true"></i>
+                    </div>
+                    <h3>Amazon Music</h3>
+                    <p>1.2M d'auditeurs mensuels</p>
+                </a>
+                <a href="https://soundcloud.com" target="_blank" rel="noopener noreferrer" class="platform-card" aria-label="Écouter sur SoundCloud">
+                    <div class="platform-icon">
+                        <i class="fab fa-soundcloud" aria-hidden="true"></i>
+                    </div>
+                    <h3>SoundCloud</h3>
+                    <p>800K d'auditeurs mensuels</p>
+                </a>
+                <a href="https://www.deezer.com" target="_blank" rel="noopener noreferrer" class="platform-card" aria-label="Écouter sur Deezer">
+                    <div class="platform-icon">
+                        <i class="fas fa-music" aria-hidden="true"></i>
+                    </div>
+                    <h3>Deezer</h3>
+                    <p>650K d'auditeurs mensuels</p>
+                </a>
+                <a href="https://tidal.com" target="_blank" rel="noopener noreferrer" class="platform-card" aria-label="Écouter sur TIDAL">
+                    <div class="platform-icon">
+                        <i class="fas fa-music" aria-hidden="true"></i>
+                    </div>
+                    <h3>TIDAL</h3>
+                    <p>500K d'auditeurs mensuels</p>
+                </a>
+                <a href="https://bkosound.bandcamp.com" target="_blank" rel="noopener noreferrer" class="platform-card" aria-label="Écouter sur Bandcamp">
+                    <div class="platform-icon">
+                        <i class="fas fa-headphones" aria-hidden="true"></i>
+                    </div>
+                    <h3>Bandcamp</h3>
+                    <p>350K d'auditeurs mensuels</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistiques de Streaming -->
+    <section class="streaming-stats">
+        <div class="container">
+            <h2 class="section-title">Statistiques Globales</h2>
+            <div class="stats-container">
+                <div class="big-stat">
+                    <div class="stat-value">+8.5M</div>
+                    <div class="stat-title">Streams Totaux</div>
+                </div>
+                <div class="big-stat">
+                    <div class="stat-value">+150</div>
+                    <div class="stat-title">Pays Atteints</div>
+                </div>
+                <div class="big-stat">
+                    <div class="stat-value">+2M</div>
+                    <div class="stat-title">Auditeurs Mensuels</div>
+                </div>
+                <div class="big-stat">
+                    <div class="stat-value">+500</div>
+                    <div class="stat-title">Titres Disponibles</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Disponibles -->
+    <section class="services-section">
+        <div class="container">
+            <h2 class="section-title">Nos Services de Distribution</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Distribution Mondiale</h3>
+                    <p>Accédez à toutes les grandes plateformes de streaming dans le monde entier en un seul clic.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Analytics Détaillées</h3>
+                    <p>Suivez vos performances en temps réel avec nos outils d'analyse avancés et intuitifs.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Protection des Droits</h3>
+                    <p>Votre musique et vos droits d'auteur sont protégés sur toutes les plateformes.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3>Paiements Rapides</h3>
+                    <p>Recevez vos gains rapidement et transparemment chaque mois.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>Support 24/7</h3>
+                    <p>Notre équipe est disponible pour vous aider à tout moment de votre parcours.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Marketing & Promotion</h3>
+                    <p>Bénéficiez de nos stratégies de promotion pour maximiser votre visibilité.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Prêt à Commencer ?</h2>
+            <p>Publiez votre musique aujourd'hui et rejoignez des milliers d'artistes avec AFRO TUNES</p>
+            <a href="{% url "contact" %}" class="cta-button">Contactez-nous</a>
+        </div>
+    </section>
+
+    {% include "./footer.html" %}
+    <script src="{% static 'assets/js/scripts.js' %}"></script>
+</body>
+</html>

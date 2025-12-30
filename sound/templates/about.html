@@ -1,0 +1,135 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez l'histoire de AFRO TUNES, label de distribution musicale indépendant fondé en 2025. Notre mission, nos valeurs et notre équipe dédiée à promouvoir les talents émergents.">
+    <meta name="keywords" content="AFRO TUNES, label musique, distribution musicale, label indépendant, musique Mali, artistes émergents">
+    <meta name="author" content="AFRO TUNES">
+    <meta property="og:title" content="À Propos - AFRO TUNES">
+    <meta property="og:description" content="Découvrez l'histoire de AFRO TUNES, label de distribution musicale indépendant.">
+    <meta property="og:type" content="website">
+    <title>À Propos - AFRO TUNES</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'assets/css/styles.css' %}">
+</head>
+<body>
+    {% include "./navbar.html" %}
+    
+    <!-- Hero About -->
+    <section class="about-hero">
+        <div class="container">
+            <h1>À Propos de AFRO TUNES</h1>
+            <p>Notre histoire, notre passion, notre mission</p>
+        </div>
+    </section>
+
+    <!-- Notre Histoire -->
+    <section class="our-story">
+        <div class="container">
+            <h2 class="section-title">Notre Histoire</h2>
+            <div class="story-content">
+                <div class="story-text">
+                    <p>
+                        AFRO TUNES a été fondé en fin 2025 avec une vision claire : créer une plateforme pour les artistes talentueux
+                        et innovants qui méritent d'être entendus. Nous croyons en la puissance de la musique authentique 
+                        et nous nous engageons à promouvoir des sonorités modernes et authentiques. Chaque artiste que nous signons représente une partie de notre vision : l'authenticité,
+                        l'innovation et l'excellence.
+                    </p>
+                    <p>
+                        Aujourd'hui, AFRO TUNES compte plus de 50 artistes dans son catalogue et a généré des millions de streams
+                        dans le monde entier. Mais notre véritable succès réside dans les relations durables que nous construisons
+                        avec nos artistes et nos fans.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nos Valeurs -->
+    <section class="our-values">
+        <div class="container">
+            <h2 class="section-title">Nos Valeurs</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Authenticité</h3>
+                    <p>Nous célébrons la vraie musique et les vrais artistes. Pas de compromis sur la qualité.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Innovation</h3>
+                    <p>Nous repoussons les limites de ce qui est possible dans la musique moderne.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Partenariat</h3>
+                    <p>Nous travaillons main dans la main avec nos artistes pour atteindre leurs rêves.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Impact Global</h3>
+                    <p>Notre objectif est de créer une musique qui résonne aux quatre coins du monde.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- L'Équipe -->
+    <section class="our-team">
+        <div class="container">
+            <h2 class="section-title">Notre Équipe</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                    <h3>Seydou Diabaté</h3>
+                    <p class="member-position">Directeur Général & Fondateur</p>
+                    <p class="member-bio">Producteur passionné avec 5 ans d'expérience dans l'industrie musicale.</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+                    <h3>Bandjougou Doumbia</h3>
+                    <p class="member-position">Directeur Adjoint & Artistique</p>
+                    <p class="member-bio">Experte en repérage de talents avec un œil pour l'excellence.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chiffres Clés -->
+    <section class="statistics">
+        <div class="container">
+            <h2 class="section-title">Nos Chiffres</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">+50</div>
+                    <div class="stat-label">Artistes Signés</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">+500M</div>
+                    <div class="stat-label">Streams Total</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">+100</div>
+                    <div class="stat-label">Albums Publiés</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">+150</div>
+                    <div class="stat-label">Pays Atteints</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    {% include "./footer.html" %}
+    <script src="{% static 'assets/js/scripts.js' %}"></script>
+</body>
+</html>

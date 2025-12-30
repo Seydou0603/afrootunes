@@ -1,0 +1,42 @@
+{% load static %}
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>{% if site_settings %}{{ site_settings.site_name }}{% else %}AFRO TUNES{% endif %}</h4>
+                <p>Label De Distribution Et De Promotion Moderne Et Indépendant</p>
+            </div>
+            <div class="footer-section">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="{% url "home" %}">Accueil</a></li>
+                    <li><a href="{% url "about" %}">À Propos</a></li>
+                    <li><a href="{% url "distribution" %}">Distribution</a></li>
+                    <li><a href="{% url "contact" %}">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Nous Suivre</h4>
+                <div class="social-links">
+                    {% if social_links %}
+                        {% for social in social_links %}
+                            {% if social.url and social.url|length > 5 and social.url != '#' and 'http' in social.url %}
+                                <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer" aria-label="Suivez-nous sur {{ social.get_platform_display }}" title="{{ social.get_platform_display }}">
+                                    <i class="fab {{ social.fa_icon }}" aria-hidden="true"></i>
+                                </a>
+                            {% endif %}
+                        {% empty %}
+                            <p style="color: var(--text-gray); font-size: 0.9rem;">Aucun lien social actif</p>
+                        {% endfor %}
+                    {% else %}
+                        <p style="color: var(--text-gray); font-size: 0.9rem;">Configurez vos liens sociaux dans l'admin</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 AFRO TUNES. Tous droits réservés.</p>
+        </div>
+    </div>
+</footer>
